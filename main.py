@@ -19,18 +19,7 @@ def process_coins():
     pennies = int(input("How many pennies? "))
     return (qtrs*0.25) + (dimes*0.1) + (nickles*0.05) + (pennies*0.01)
 
-#Make coffee
-def make_coffee(beverage, total_coins):
-    # Decrease ingredients from resources
-    for item in data.MENU[beverage]["ingredients"]:
-        data.resources[item]-=data.MENU[beverage]["ingredients"][item]
-    # Add profit to resources
-    cost = data.MENU[beverage]["cost"]
-    data.resources["money"]+=cost
-    # Return remaining change
-    remaining = total_coins - cost
-    print(f"Here is ${round(remaining, 2)} dollars in change.")
-    print(f"Here is your {beverage}. Enjoy!")
+
 
 def handle_order(beverage):
     if beverage in data.MENU:
@@ -44,6 +33,18 @@ def handle_order(beverage):
             else:
                 make_coffee(beverage, total_coins)
 
+#Make coffee
+def make_coffee(beverage, total_coins):
+    # Decrease ingredients from resources
+    for item in data.MENU[beverage]["ingredients"]:
+        data.resources[item]-=data.MENU[beverage]["ingredients"][item]
+    # Add profit to resources
+    cost = data.MENU[beverage]["cost"]
+    data.resources["money"]+=cost
+    # Return remaining change
+    remaining = total_coins - cost
+    print(f"Here is ${round(remaining, 2)} dollars in change.")
+    print(f"Here is your {beverage}. Enjoy!")
 
 def handle_prompt(prompt):
     if prompt == "off":
